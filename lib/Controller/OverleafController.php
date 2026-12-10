@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace OCA\Overleaf\Controller;
 
 use Exception;
+use OCA\Overleaf\AuditLog\Operation;
 use OCA\Overleaf\Service\OverleafService;
 use OCA\Overleaf\Service\OverleafSettingsService;
 use OCP\AppFramework\Controller;
@@ -12,6 +13,7 @@ use OCP\AppFramework\Http;
 use OCP\AppFramework\Http\Attribute\NoAdminRequired;
 use OCP\AppFramework\Http\Attribute\Route;
 use OCP\AppFramework\Http\DataResponse;
+use OCP\EventDispatcher\IEventDispatcher;
 use OCP\IRequest;
 
 /**
@@ -25,6 +27,7 @@ class OverleafController extends Controller {
 		private OverleafService $overleafService,
 		private OverleafSettingsService $overleafSettingsService,
 		private ?string $userId,
+		private IEventDispatcher $eventDispatcher,
 	) {
 		parent::__construct($appName, $request);
 	}
@@ -67,6 +70,10 @@ class OverleafController extends Controller {
 	#[Route(type: Route::TYPE_FRONTPAGE, verb: 'PUT', url: '/api/admin-config')]
 	public function overleafAdminConfig(string $overleafServer): DataResponse {
 		$this->overleafSettingsService->setOverleafServer($overleafServer);
+		$this->eventDispatcher->dispatchTyped(Operation::ServerUrlUpdated->event(
+			'Overleaf server URL was changed to %s',
+			['serverUrl' => $overleafServer],
+		));
 		return new DataResponse(
 			'',
 			Http::STATUS_OK,
