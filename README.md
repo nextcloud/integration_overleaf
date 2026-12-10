@@ -22,6 +22,14 @@ The file will be automatically shared with Overleaf using a secure, time-limited
 
 Admins can configure the Overleaf server URL in the admin settings under Connected accounts. By default, it points to `https://www.overleaf.com`.
 
+## Audit log
+
+With the Auditing / Logging app (`admin_audit`) enabled, these actions are written to the audit log. On Nextcloud 36 and later each entry also carries its operation id.
+
+| Operation | Logged when |
+| --- | --- |
+| `integration_overleaf.server_url.updated` | The Overleaf server address is changed (the new address is logged) |
+
 ## 📄 License
 
 This project is licensed under the AGPL-3.0-or-later. See the [LICENSE](LICENSE) file for details.
