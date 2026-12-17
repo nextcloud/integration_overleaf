@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 2.1.0 - 2026-12-17
+
+### Added
+
+- Log Overleaf server URL changes to the admin audit log @AndyScherzinger [#74](https://github.com/nextcloud/integration_overleaf/pull/74)
+- Added support for Nextcloud 36 @lukasdotcom [#75](https://github.com/nextcloud/integration_overleaf/pull/75)
+
+### Changed
+
+- Update dependencies and workflows @lukasdotcom [#75](https://github.com/nextcloud/integration_overleaf/pull/75)
+- Add release relay CI workflow @AndyScherzinger [#73](https://github.com/nextcloud/integration_overleaf/pull/73)
+
 ## 2.0.2 - 2026-07-22
 
 ### Added
