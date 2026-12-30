@@ -5,7 +5,7 @@ OC.L10N.register(
     "Overleaf" : "Overleaf",
     "Integration of Overleaf" : "Integrering av Overleaf",
     "App to edit LaTeX files using Overleaf." : "App för att redigera LaTeX-filer med Overleaf.",
-    "Overleaf integration" : "Overleaf-integrering",
+    "Overleaf integration" : "Integrering med Overleaf",
     "Overleaf Server URL" : "URL till Overleaf-servern",
     "Open file in Overleaf" : "Öppna fil i Overleaf"
 },
